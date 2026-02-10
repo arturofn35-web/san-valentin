@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Quieres ser mi San Valentaaaain? ❤️</title>
+
+  <style>
+    :root{
+      --bg1:#ff4d6d;
+      --bg2:#ffb3c1;
+      --card:#fff6f7;
+      --text:#4a1f28;
+      --accent:#e63946;
+      --shadow: rgba(0,0,0,.22);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:
+        radial-gradient(1200px 600px at 20% 20%, rgba(255,255,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 80% 30%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      overflow:hidden;
+    }
+
+    /* corazoncitos flotando en el fondo */
+    .bg-hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.35;
+      filter: blur(.2px);
+    }
+    .bg-hearts span{
+      position:absolute;
+      font-size:18px;
+      animation: drift linear infinite;
+    }
+    @keyframes drift{
+      from{ transform: translateY(110vh) rotate(0deg); }
+      to  { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    .card{
+      width:min(920px, 100%);
+      background: rgba(255,246,247,.92);
+      border: 1px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(6px);
+      border-radius:24px;
+      box-shadow: 0 18px 50px var(--shadow);
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      padding:22px;
+      position:relative;
+    }
+
+    .left{
+      padding:10px 8px 10px 10px;
+      color:var(--text);
+    }
+    .tag{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-weight:700;
+      letter-spacing:.5px;
+      color: #7a2432;
+      background: rgba(230,57,70,.10);
+      border: 1px solid rgba(230,57,70,.18);
+      padding:8px 12px;
+      border-radius:999px;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(26px, 4vw, 44px);
+      line-height:1.05;
+    }
+    h1 .shine{
+      background: linear-gradient(90deg, #ff1f55, #ff7aa2, #ff1f55);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      background-size: 200% 100%;
+      animation: shine 3.2s ease-in-out infinite;
+    }
+    @keyframes shine{
+      0%,100%{ background-position: 0% 50%; }
+      50%{ background-position: 100% 50%; }
+    }
+
+    .msg{
+      font-size: clamp(16px, 2.1vw, 20px);
+      line-height:1.5;
+      margin: 10px 0 14px;
+    }
+
+    .quote{
+      margin: 12px 0 0;
+      padding-left: 14px;
+      border-left: 4px solid rgba(230,57,70,.45);
+      font-weight:700;
+    }
+
+    .counter{
+      margin-top:14px;
+      padding:14px 14px;
+      border-radius:18px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(230,57,70,.18);
+      display:grid;
+      gap:10px;
+    }
+    .counter .label{
+      font-weight:800;
+      color:#7a2432;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .pill{
+      background: rgba(230,57,70,.08);
+      border: 1px solid rgba(230,57,70,.16);
+      border-radius:16px;
+      padding:10px 10px;
+      text-align:center;
+    }
+    .pill b{
+      display:block;
+      font-size: clamp(18px, 2.8vw, 26px);
+      color:#b11226;
+      line-height:1.1;
+    }
+    .pill span{
+      font-size:12px;
+      opacity:.85;
+      font-weight:700;
+      letter-spacing:.4px;
+    }
+
+    .btn{
+      margin-top:14px;
+      width:100%;
+      display:inline-flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:18px;
+      border: none;
+      cursor:pointer;
+      font-weight:900;
+      font-size:16px;
+      color:white;
+      background: linear-gradient(90deg, #ff1f55, #ff6b9b);
+      box-shadow: 0 10px 22px rgba(255,31,85,.28);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:active{ transform: scale(.98); }
+
+    .right{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px;
+    }
+
+    /* árbol */
+    .scene{
+      width:min(320px, 100%);
+      aspect-ratio: 1 / 1.05;
+      position:relative;
+    }
+    .trunk{
+      position:absolute;
+      bottom:10%;
+      left:50%;
+      width:64px;
+      height:170px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #7b3f2a, #4f261a);
+      border-radius: 40px 40px 22px 22px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.12);
+    }
+    .trunk:after{
+      content:"";
+      position:absolute;
+      top:24px; left:18px;
+      width:10px; height:110px;
+      border-radius:999px;
+      background: rgba(255,255,255,.12);
+      transform: rotate(8deg);
+    }
+
+    .crown{
+      position:absolute;
+      top:6%;
+      left:50%;
+      width: 250px;
+      height: 220px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      filter: drop-shadow(0 16px 22px rgba(0,0,0,.18));
+    }
+    .leaf{
+      position:absolute;
+      font-size: 22px;
+      animation: bob 3.2s ease-in-out infinite;
+      will-change: transform;
+      text-shadow: 0 4px 10px rgba(0,0,0,.12);
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(0) scale(1); }
+      50%{ transform: translateY(-8px) scale(1.02); }
+    }
+
+    .signature{
+      margin-top:10px;
+      font-weight:800;
+      opacity:.85;
+    }
+
+    /* responsive */
+    @media (max-width: 780px){
+      .card{ grid-template-columns:1fr; }
+      .right{ order:-1; }
+      .grid{ grid-template-columns: repeat(2,1fr); }
+    }
+
+    /* modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background: rgba(0,0,0,.35);
+    }
+    .modal.show{ display:flex; }
+    .modal .box{
+      max-width:520px;
+      width:100%;
+      background: rgba(255,246,247,.95);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius:22px;
+      padding:18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      color:var(--text);
+    }
+    .modal h2{ margin:0 0 10px; }
+    .modal p{ margin:0 0 12px; line-height:1.5; }
+    .modal .close{
+      width:100%;
+      padding:12px 14px;
+      border-radius:16px;
+      border: none;
+      font-weight:900;
+      background: rgba(230,57,70,.12);
+      color:#7a2432;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <main class="card">
+    <section class="left">
+      <div class="tag">💘 Misión: conquistarte otra vez</div>
+
+      <h1>Atzin… <span class="shine">¿quieres ser mi San Valentaaaain?</span> ❤️</h1>
+
+      <p class="msg">
+        Si pudiera elegir un lugar seguro, sería <b>a tu lado</b>.<br><br>
+        Y si pudiera elegir una vida entera… la elijo contigo.<br>
+        Porque <b>cuanto más tiempo estoy contigo, más te amo</b> (y más me vuelvo tuyo).
+      </p>
+
+      <p class="quote">— No es que me falte un tornillo… es que me sobra amor por ti. 🥹</p>
+
+      <div class="counter">
+        <div class="label" id="label">Mi amor por ti comenzó hace…</div>
+        <div class="grid">
+          <div class="pill"><b id="d">0</b><span>DÍAS</span></div>
+          <div class="pill"><b id="h">0</b><span>HORAS</span></div>
+          <div class="pill"><b id="m">0</b><span>MIN</span></div>
+          <div class="pill"><b id="s">0</b><span>SEG</span></div>
+        </div>
+      </div>
+
+      <button class="btn" id="btn">
+        💌 Sí, quiero (dilo fuerte)
+      </button>
+
+      <div class="signature">Con todo mi corazón: Arturo ❤️</div>
+    </section>
+
+    <section class="right">
+      <div class="scene">
+        <div class="crown" id="crown"></div>
+        <div class="trunk"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <h2>Atzin… 🥰</h2>
+      <p>
+        No sé cómo explicarlo bonito sin quedarme corto…<br>
+        pero contigo todo se siente <b>hogar</b>.<br><br>
+        Así que aquí va mi pregunta oficial, cursi e intensa:
+        <b>¿quieres ser mi San Valentaaaain?</b> ❤️‍🔥
+      </p>
+      <button class="close" id="close">Cerrar (pero no mi amor)</button>
+    </div>
+  </div>
+
+  <script>
+    // 📅 Fecha de inicio: 22 mayo 2016
+    const startDate = new Date("2016-05-22T00:00:00");
+
+    function tick(){
+      const now = new Date();
+      let diff = now - startDate;
+
+      const days = Math.floor(diff / (1000*60*60*24));
+      diff %= (1000*60*60*24);
+      const hours = Math.floor(diff / (1000*60*60));
+      diff %= (1000*60*60);
+      const mins = Math.floor(diff / (1000*60));
+      const secs = Math.floor((diff % (1000*60)) / 1000);
+
+      document.getElementById("d").textContent = days;
+      document.getElementById("h").textContent = hours;
+      document.getElementById("m").textContent = mins;
+      document.getElementById("s").textContent = secs;
+    }
+    setInterval(tick, 1000); tick();
+
+    // 🌳 Copa de corazones (forma tipo corazón)
+    const crown = document.getElementById("crown");
+    const W = 250, H = 220;
+
+    // ecuación del corazón para posicionar puntitos
+    function heartPoint(t){
+      // t 0..2π
+      const x = 16*Math.pow(Math.sin(t),3);
+      const y = 13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+      return {x, y};
+    }
+
+    const colors = ["❤️","💗","💖","💞","💕"];
+    const N = 85;
+
+    for(let i=0;i<N;i++){
+      const leaf = document.createElement("div");
+      leaf.className = "leaf";
+      leaf.textContent = colors[Math.floor(Math.random()*colors.length)];
+
+      const t = Math.random()*Math.PI*2;
+      const p = heartPoint(t);
+
+      // normalizar y escalar
+      const nx = (p.x / 18);   // aprox rango -1..1
+      const ny = (-p.y / 18);  // invertir para que quede hacia arriba
+
+      const jitterX = (Math.random()-0.5)*16;
+      const jitterY = (Math.random()-0.5)*16;
+
+      const x = (W/2) + nx*(W/2 - 22) + jitterX;
+      const y = (H/2) + ny*(H/2 - 22) + jitterY;
+
+      leaf.style.left = x + "px";
+      leaf.style.top  = y + "px";
+      leaf.style.animationDelay = (Math.random()*2.8) + "s";
+      leaf.style.fontSize = (18 + Math.random()*10) + "px";
+
+      crown.appendChild(leaf);
+    }
+
+    // 💞 corazoncitos flotando en fondo
+    const bg = document.getElementById("bgHearts");
+    const BG = 28;
+    for(let i=0;i<BG;i++){
+      const s = document.createElement("span");
+      s.textContent = "❤";
+      s.style.left = (Math.random()*100) + "vw";
+      s.style.animationDuration = (8 + Math.random()*10) + "s";
+      s.style.animationDelay = (-Math.random()*10) + "s";
+      s.style.fontSize = (12 + Math.random()*18) + "px";
+      bg.appendChild(s);
+    }
+
+    // modal
+    const modal = document.getElementById("modal");
+    document.getElementById("btn").addEventListener("click", ()=> modal.classList.add("show"));
+    document.getElementById("close").addEventListener("click", ()=> modal.classList.remove("show"));
+    modal.addEventListener("click", (e)=> { if(e.target === modal) modal.classList.remove("show"); });
+  </script>
+</body>
+</html>
